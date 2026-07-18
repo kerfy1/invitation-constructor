@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пригласительные — конструктор приглашений на праздник</title>
+    <meta
+      name="description"
+      content="Соберите приглашение на свадьбу, день рождения или юбилей за пять минут. Выберите шаблон, впишите данные, скачайте картинку или PDF. Бесплатно и без регистрации."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Baloo+2:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #2a2630;
+        --muted: #7d7684;
+        --paper: #f4f1ec;
+        --panel: #ffffff;
+        --line: #e6e0d8;
+        --accent: #7a4fa3;
+        --accent-ink: #5d3a80;
+        --accent-soft: #f2ecf9;
+        --maxw: 1080px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      /* ---------- Кнопки ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 13px 22px;
+        border-radius: 11px;
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+        border: 1.5px solid transparent;
+        transition: background 0.15s, border-color 0.15s, transform 0.05s;
+        cursor: pointer;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn--primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn--primary:hover {
+        background: var(--accent-ink);
+      }
+      .btn--ghost {
+        background: transparent;
+        border-color: var(--line);
+        color: var(--ink);
+      }
+      .btn--ghost:hover {
+        border-color: #cdbfe0;
+      }
+      .btn--light {
+        background: #fff;
+        color: var(--accent-ink);
+      }
+      .btn--light:hover {
+        background: #f3eefb;
+      }
+
+      /* ---------- Навигация ---------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(244, 241, 236, 0.86);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 66px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+      .ticket {
+        width: 26px;
+        height: 18px;
+        border-radius: 4px;
+        background: var(--accent);
+        position: relative;
+        flex: none;
+      }
+      .ticket::before,
+      .ticket::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--paper);
+        transform: translateY(-50%);
+      }
+      .ticket::before {
+        left: -3px;
+      }
+      .ticket::after {
+        right: -3px;
+      }
+      .nav .btn {
+        padding: 9px 18px;
+        font-size: 15px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        padding: 68px 0 40px;
+      }
+      .hero__grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 6px 12px;
+        border-radius: 999px;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(34px, 5.4vw, 56px);
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+        margin: 0 0 18px;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero__sub {
+        font-size: 18px;
+        color: #55505c;
+        max-width: 30em;
+        margin: 0 0 28px;
+      }
+      .hero__actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .hero__trust {
+        font-size: 14px;
+        color: var(--muted);
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #c9c2cf;
+      }
+
+      /* фан из карточек-приглашений */
+      .fan {
+        position: relative;
+        height: 380px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .fan .mini {
+        position: absolute;
+        transition: transform 0.25s ease;
+      }
+      .fan .mini--wed {
+        transform: rotate(-9deg) translate(-64px, 8px);
+        z-index: 1;
+      }
+      .fan .mini--anniv {
+        transform: rotate(9deg) translate(64px, 8px);
+        z-index: 1;
+      }
+      .fan .mini--bday {
+        transform: translateY(-14px);
+        z-index: 3;
+      }
+      .fan:hover .mini--wed {
+        transform: rotate(-12deg) translate(-84px, 4px);
+      }
+      .fan:hover .mini--anniv {
+        transform: rotate(12deg) translate(84px, 4px);
+      }
+
+      /* ---------- Мини-карточка приглашения (переиспользуется) ---------- */
+      .mini {
+        width: 19em;
+        height: 26.6em;
+        font-size: 10px;
+        border-radius: 1em;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 46px rgba(42, 38, 48, 0.2);
+        background: #fff;
+      }
+
+      /* свадьба */
+      .mini--wed {
+        background: #fbf9f4;
+        color: #3a3327;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        display: flex;
+        padding: 1.3em;
+      }
+      .mini--wed .frame {
+        flex: 1;
+        border: 1px solid #cbb079;
+        outline: 1px solid #cbb079;
+        outline-offset: 0.3em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1.4em;
+      }
+      .mini--wed .mono {
+        width: 3em;
+        height: 3em;
+        border: 1px solid #b08d57;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #a07d47;
+        font-size: 1em;
+        margin-bottom: 1.1em;
+      }
+      .mini--wed .eyebrow-in {
+        font-family: "Manrope", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.28em;
+        font-size: 0.78em;
+        color: #a07d47;
+        margin-bottom: 0.6em;
+      }
+      .mini--wed .names {
+        font-size: 2.4em;
+        font-weight: 500;
+        line-height: 1.06;
+      }
+      .mini--wed .names span {
+        font-style: italic;
+        font-size: 0.6em;
+        color: #b08d57;
+        display: block;
+      }
+      .mini--wed .rule {
+        width: 2.6em;
+        height: 1px;
+        background: #b08d57;
+        margin: 0.9em 0;
+      }
+      .mini--wed .date {
+        font-size: 1.3em;
+      }
+
+      /* день рождения */
+      .mini--bday {
+        background: linear-gradient(160deg, #fff2f0 0%, #fef6dc 100%);
+        color: #2e2a3a;
+        font-family: "Baloo 2", sans-serif;
+      }
+      .mini--bday .confetti {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(circle, #ff5a7a 42%, transparent 45%),
+          radial-gradient(circle, #ffca3a 42%, transparent 45%),
+          radial-gradient(circle, #4cc9c0 42%, transparent 45%),
+          radial-gradient(circle, #7a4fa3 42%, transparent 45%);
+        background-size: 3em 3em, 3.8em 3.8em, 3.4em 3.4em, 4.2em 4.2em;
+        background-position: 0.3em 0.5em, 1.8em 1.2em, 0.8em 2.4em, 2.6em 0.2em;
+        opacity: 0.5;
+        -webkit-mask-image: linear-gradient(#000, transparent 40%, transparent 64%, #000);
+        mask-image: linear-gradient(#000, transparent 40%, transparent 64%, #000);
+      }
+      .mini--bday .inner {
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1.6em;
+      }
+      .mini--bday .eyebrow-in {
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.85em;
+        font-weight: 600;
+        color: #ff5a7a;
+      }
+      .mini--bday .name {
+        font-size: 3em;
+        font-weight: 700;
+        line-height: 1;
+        margin: 0.15em 0 0.3em;
+      }
+      .mini--bday .badge {
+        width: 3.1em;
+        height: 3.1em;
+        border-radius: 50%;
+        background: #ffca3a;
+        box-shadow: 0 0.3em 0 #e9a800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1em;
+        font-weight: 700;
+        margin-bottom: 1em;
+      }
+      .mini--bday .badge b {
+        font-size: 1.9em;
+      }
+      .mini--bday .meta {
+        background: #fff;
+        border-radius: 0.8em;
+        padding: 0.7em 1.1em;
+        font-size: 1.05em;
+        box-shadow: 0 0.5em 1.3em rgba(46, 42, 58, 0.1);
+      }
+
+      /* юбилей */
+      .mini--anniv {
+        background: #f6efe1;
+        color: #4a2b32;
+        font-family: "Fraunces", Georgia, serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2em;
+      }
+      .mini--anniv .corner {
+        position: absolute;
+        width: 2em;
+        height: 2em;
+        border: 1.5px solid #c39a54;
+      }
+      .mini--anniv .c-tl { top: 1em; left: 1em; border-right: 0; border-bottom: 0; }
+      .mini--anniv .c-tr { top: 1em; right: 1em; border-left: 0; border-bottom: 0; }
+      .mini--anniv .c-bl { bottom: 1em; left: 1em; border-right: 0; border-top: 0; }
+      .mini--anniv .c-br { bottom: 1em; right: 1em; border-left: 0; border-top: 0; }
+      .mini--anniv .eyebrow-in {
+        font-family: "Manrope", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.26em;
+        font-size: 0.78em;
+        color: #9a6b2f;
+      }
+      .mini--anniv .years {
+        font-size: 5em;
+        font-weight: 600;
+        line-height: 0.9;
+        color: #6d1f2e;
+        margin: 0.1em 0;
+      }
+      .mini--anniv .name {
+        font-size: 1.55em;
+        font-weight: 500;
+      }
+      .mini--anniv .rule {
+        width: 3em;
+        height: 1px;
+        background: #c39a54;
+        margin: 0.9em 0;
+      }
+      .mini--anniv .date {
+        font-family: "Manrope", sans-serif;
+        font-size: 1.05em;
+        color: #6b4a50;
+      }
+
+      /* ---------- Секции ---------- */
+      section {
+        padding: 64px 0;
+      }
+      .section-head {
+        text-align: center;
+        max-width: 34em;
+        margin: 0 auto 44px;
+      }
+      .section-head h2 {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(26px, 3.6vw, 38px);
+        letter-spacing: -0.01em;
+        margin: 0 0 12px;
+      }
+      .section-head p {
+        color: var(--muted);
+        font-size: 17px;
+        margin: 0;
+      }
+
+      /* Три повода */
+      .events {
+        background: var(--panel);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .events__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      .event {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .event .mini {
+        margin-bottom: 20px;
+        transition: transform 0.2s ease;
+      }
+      .event:hover .mini {
+        transform: translateY(-6px);
+      }
+      .event h3 {
+        font-size: 19px;
+        margin: 0 0 4px;
+        font-weight: 700;
+      }
+      .event p {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0;
+        max-width: 18em;
+      }
+
+      /* Как это работает */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+        counter-reset: step;
+      }
+      .step {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px 24px;
+      }
+      .step__num {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+      .step h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* Почему */
+      .feats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+      .feat {
+        text-align: center;
+        padding: 22px 14px;
+      }
+      .feat__ic {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      .feat b {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 2px;
+      }
+      .feat span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* CTA-полоса */
+      .cta {
+        margin: 0 22px;
+      }
+      .cta__inner {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 24px;
+        padding: 54px 40px;
+        text-align: center;
+      }
+      .cta__inner h2 {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(26px, 3.6vw, 38px);
+        margin: 0 0 10px;
+      }
+      .cta__inner p {
+        margin: 0 0 26px;
+        opacity: 0.9;
+        font-size: 17px;
+      }
+
+      /* Подвал */
+      footer {
+        padding: 40px 0 56px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .footer__inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      footer a {
+        color: var(--accent-ink);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* появление hero */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: rise 0.7s ease forwards;
+      }
+      .reveal.d1 { animation-delay: 0.08s; }
+      .reveal.d2 { animation-delay: 0.16s; }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ---------- Адаптив ---------- */
+      @media (max-width: 860px) {
+        .hero__grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .fan {
+          height: 340px;
+          order: -1;
+        }
+        .events__grid,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .feats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 480px) {
+        .fan .mini--wed {
+          transform: rotate(-8deg) translate(-46px, 6px) scale(0.9);
+        }
+        .fan .mini--anniv {
+          transform: rotate(8deg) translate(46px, 6px) scale(0.9);
+        }
+        .fan .mini--bday {
+          transform: translateY(-10px) scale(0.9);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { animation: none; opacity: 1; transform: none; }
+        .fan .mini, .event .mini { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Навигация -->
+    <div class="nav">
+      <div class="wrap nav__inner">
+        <a class="brand" href="#top">
+          <span class="ticket" aria-hidden="true"></span>
+          Пригласительные
+        </a>
+        <a
+          class="btn btn--primary"
+          href="https://invation-constructor.vercel.app/"
+          >Создать приглашение</a
+        >
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div>
+          <span class="eyebrow reveal">Конструктор приглашений</span>
+          <h1 class="reveal d1">
+            Приглашение на праздник, готовое за <em>пять минут</em>
+          </h1>
+          <p class="hero__sub reveal d1">
+            Выберите шаблон, впишите имена и дату, скачайте картинку или PDF.
+            Без дизайнеров, без регистрации, без оплаты.
+          </p>
+          <div class="hero__actions reveal d2">
+            <a
+              class="btn btn--primary"
+              href="https://invation-constructor.vercel.app/"
+              >Создать приглашение →</a
+            >
+            <a class="btn btn--ghost" href="#how">Как это работает</a>
+          </div>
+          <div class="hero__trust reveal d2">
+            <span>Бесплатно</span><span class="dot"></span>
+            <span>Без регистрации</span><span class="dot"></span>
+            <span>Свадьба · День рождения · Юбилей</span>
+          </div>
+        </div>
+
+        <div class="fan reveal d2" aria-hidden="true">
+          <!-- Свадьба -->
+          <div class="mini mini--wed">
+            <div class="frame">
+              <div class="mono">А&nbsp;&amp;&nbsp;М</div>
+              <div class="eyebrow-in">Приглашаем на свадьбу</div>
+              <div class="names">
+                Александр<span>и</span>Мария
+              </div>
+              <div class="rule"></div>
+              <div class="date">15 августа 2026</div>
+            </div>
+          </div>
+          <!-- Юбилей -->
+          <div class="mini mini--anniv">
+            <span class="corner c-tl"></span><span class="corner c-tr"></span>
+            <span class="corner c-bl"></span><span class="corner c-br"></span>
+            <div class="eyebrow-in">Юбилей</div>
+            <div class="years">50</div>
+            <div class="name">Виктор Петрович</div>
+            <div class="rule"></div>
+            <div class="date">20 сентября 2026</div>
+          </div>
+          <!-- День рождения -->
+          <div class="mini mini--bday">
+            <div class="confetti"></div>
+            <div class="inner">
+              <div class="eyebrow-in">День рождения</div>
+              <div class="name">Соня</div>
+              <div class="badge"><b>7</b></div>
+              <div class="meta">3 июня · 14:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Три повода -->
+    <section class="events" id="events">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Три повода — три готовых стиля</h2>
+          <p>
+            Каждый шаблон уже оформлен. Вам остаётся только вписать свои данные.
+          </p>
+        </div>
+        <div class="events__grid">
+          <div class="event">
+            <div class="mini mini--wed">
+              <div class="frame">
+                <div class="mono">А&nbsp;&amp;&nbsp;М</div>
+                <div class="eyebrow-in">Приглашаем на свадьбу</div>
+                <div class="names">Александр<span>и</span>Мария</div>
+                <div class="rule"></div>
+                <div class="date">15 августа 2026</div>
+              </div>
+            </div>
+            <h3>Свадьба</h3>
+            <p>Сдержанная классика с тонкой золотой рамкой и монограммой.</p>
+          </div>
+
+          <div class="event">
+            <div class="mini mini--bday">
+              <div class="confetti"></div>
+              <div class="inner">
+                <div class="eyebrow-in">День рождения</div>
+                <div class="name">Соня</div>
+                <div class="badge"><b>7</b></div>
+                <div class="meta">3 июня · 14:00</div>
+              </div>
+            </div>
+            <h3>День рождения</h3>
+            <p>Яркий праздничный стиль с конфетти и крупным именем.</p>
+          </div>
+
+          <div class="event">
+            <div class="mini mini--anniv">
+              <span class="corner c-tl"></span><span class="corner c-tr"></span>
+              <span class="corner c-bl"></span><span class="corner c-br"></span>
+              <div class="eyebrow-in">Юбилей</div>
+              <div class="years">50</div>
+              <div class="name">Виктор Петрович</div>
+              <div class="rule"></div>
+              <div class="date">20 сентября 2026</div>
+            </div>
+            <h3>Юбилей</h3>
+            <p>Торжественное оформление с крупной датой и золотыми уголками.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Как это работает</h2>
+          <p>Три шага — и приглашение готово к рассылке гостям.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step__num">1</div>
+            <h3>Выберите шаблон</h3>
+            <p>Под свадьбу, день рождения или юбилей — на любой вкус.</p>
+          </div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <h3>Впишите данные</h3>
+            <p>Имена, дату, место и пожелание. Всё меняется на глазах.</p>
+          </div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <h3>Скачайте</h3>
+            <p>Картинкой или через печать в PDF — и отправляйте гостям.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Почему -->
+    <section class="events" id="why">
+      <div class="wrap">
+        <div class="feats">
+          <div class="feat">
+            <div class="feat__ic">🎉</div>
+            <b>Бесплатно</b>
+            <span>Без скрытых платежей</span>
+          </div>
+          <div class="feat">
+            <div class="feat__ic">⚡</div>
+            <b>За пару минут</b>
+            <span>Без навыков дизайна</span>
+          </div>
+          <div class="feat">
+            <div class="feat__ic">👀</div>
+            <b>Живой предпросмотр</b>
+            <span>Сразу видно результат</span>
+          </div>
+          <div class="feat">
+            <div class="feat__ic">📥</div>
+            <b>PNG и PDF</b>
+            <span>Удобно слать в мессенджеры</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="cta__inner">
+        <h2>Соберите своё приглашение прямо сейчас</h2>
+        <p>Это бесплатно и займёт меньше времени, чем выбрать торт.</p>
+        <a class="btn btn--light" href="https://invation-constructor.vercel.app/"
+          >Открыть конструктор →</a
+        >
+      </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+      <div class="wrap footer__inner">
+        <div class="brand">
+          <span class="ticket" aria-hidden="true"></span>
+          Пригласительные
+        </div>
+        <div>
+          <a href="https://invation-constructor.vercel.app/"
+            >invation-constructor.vercel.app</a
+          >
+        </div>
+        <div>© <span id="year"></span> · Сделано с любовью к праздникам</div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
